@@ -1,0 +1,233 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #222;
+    background: #f5f6f8;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 4px 0;
+}
+
+.anzahl {
+    color: #777;
+    margin: 0 0 20px 0;
+}
+
+.leer {
+    color: #777;
+}
+
+table {
+    border-collapse: collapse;
+    background: #fff;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e3e5e8;
+    vertical-align: middle;
+}
+
+th {
+    background: #eceef1;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: #fafbfc;
+}
+
+.firma {
+    font-weight: bold;
+}
+
+.betreff {
+    max-width: 420px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Betreff als Link, aber ohne dass die Tabelle blau wird */
+.betreff a {
+    color: #222;
+    text-decoration: none;
+}
+
+.betreff a:hover {
+    color: #2563eb;
+    text-decoration: underline;
+}
+
+.datum {
+    white-space: nowrap;
+    color: #666;
+}
+
+/* farbige Marke fuer den Status */
+.marke {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    background: #e3e5e8;
+    color: #444;
+}
+
+.status-neu {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-wait {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-done {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Buttons zum Aendern des Status */
+.btn {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 5px 10px;
+    margin-right: 4px;
+    border: 1px solid #c9ccd1;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #eceef1;
+}
+
+.btn-gewaehlt {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+    cursor: default;
+}
+
+/* --- Seite Suchwoerter --------------------------------------------------- */
+
+h2 {
+    font-size: 17px;
+    margin: 26px 0 8px 0;
+}
+
+a {
+    color: #2563eb;
+}
+
+.fehler {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.meldung {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.einlesen-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.hinweis {
+    color: #777;
+    font-size: 13px;
+}
+
+.abfrage {
+    background: #fff;
+    border: 1px solid #e3e5e8;
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    margin: 0;
+}
+
+.neu-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.neu-form input[type="text"] {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 6px 9px;
+    border: 1px solid #c9ccd1;
+    border-radius: 4px;
+    min-width: 280px;
+}
+
+.neu-form select {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 6px;
+    border: 1px solid #c9ccd1;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.typ-plus {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.typ-minus {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ausgeschaltete Woerter blass darstellen */
+.inaktiv td {
+    opacity: 0.45;
+}
+
+.aktionen {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-loeschen {
+    color: #991b1b;
+    border-color: #fca5a5;
+}
+
+.btn-loeschen:hover {
+    background: #fee2e2;
+}

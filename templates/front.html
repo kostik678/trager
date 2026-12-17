@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bewerbungs-Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Bewerbungs-Tracker</h1>
+<p class="anzahl">{{ mails|length }} Eintr&auml;ge &middot; <a href="/begriffe">Suchw&ouml;rter verwalten</a></p>
+
+<div class="einlesen-form">
+    <form action="/suchen" method="post">
+        <button type="submit" class="btn btn-gewaehlt">Mails neu einlesen</button>
+    </form>
+
+    <form action="/mails/leeren" method="post"
+          onsubmit="return confirm('Alle {{ mails|length }} Einträge löschen? Die gesetzten Status gehen dabei verloren. Die Suchwörter bleiben erhalten.')">
+        <button type="submit" class="btn btn-loeschen">Alle Eintr&auml;ge l&ouml;schen</button>
+    </form>
+
+    <span class="hinweis">Einlesen dauert ein paar Sekunden; beim ersten Mal geht ein Anmeldefenster auf</span>
+</div>
+
+{% if meldung %}
+    <p class="meldung">{{ meldung }}</p>
+{% endif %}
+{% if fehler %}
+    <p class="fehler">{{ fehler }}</p>
+{% endif %}
+
+{% if not mails %}
+
+    <p class="leer">Keine Eintr&auml;ge in der Datenbank.</p>
+
+{% else %}
+
+    <table>
+        <tr>
+            <th>Firma, Begriff</th>
+            <th>Richtung</th>
+            <th>Datum</th>
+            <th>Status</th>
+            <th>&Auml;ndern</th>
+            <th></th>
+        </tr>
+
+        {% for m in mails %}
+        <tr>
+            <td class="firma">{{ m["firma"] }}
+                {# oeffnet die Mail direkt in Gmail; die gmail_id ist genau die ID aus der API #}
+                <a href="https://mail.google.com/mail/u/0/#all/{{ m['gmail_id'] }}"
+                target="_blank" rel="noopener" title="in Gmail &ouml;ffnen">{{ m["subject"] }}</a>
+            </td>
+            <td class="Richtung">{{ m["richtung"] }}</td>
+            <td class="datum">{{ m["datum"] }}</td>
+            <td><span class="marke status-{{ m['status'] }}">{{ m["status"] }}</span></td>
+
+            {# ein Formular, mehrere Buttons: der Browser schickt nur den geklickten #}
+            <td>
+                <form action="/status" method="post">
+                    <input type="hidden" name="gmail_id" value="{{ m['gmail_id'] }}">
+
+                    {% for s in erlaubte_status %}
+                    <button type="submit" name="status" value="{{ s }}"
+                            class="btn {% if m['status'] == s %}btn-gewaehlt{% endif %}">
+                        {{ s }}
+                    </button>
+                    {% endfor %}
+                </form>
+            </td>
+
+            {# eigenes Formular: Formulare duerfen in HTML nicht ineinander stehen #}
+            <td>
+                <form action="/mail/loeschen" method="post"
+                      onsubmit="return confirm('Diesen Eintrag wirklich löschen?')">
+                    <input type="hidden" name="gmail_id" value="{{ m['gmail_id'] }}">
+                    <button type="submit" class="btn btn-loeschen">l&ouml;schen</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% endif %}
+
+</body>
+</html>

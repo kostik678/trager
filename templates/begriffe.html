@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchw&ouml;rter &ndash; Bewerbungs-Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Suchw&ouml;rter</h1>
+<p class="anzahl"><a href="/">&larr; zur&uuml;ck zur &Uuml;bersicht</a></p>
+
+{% if fehler %}
+    <p class="fehler">{{ fehler }}</p>
+{% endif %}
+
+{# --- Vorschau: was aus den Woertern zusammengebaut wird ------------------ #}
+<h2>Aktuelle Gmail-Abfrage</h2>
+<pre class="abfrage">eingang:  {{ abfrage_eingang }}
+
+gesendet: {{ abfrage_gesendet }}</pre>
+
+{# --- neues Wort anlegen -------------------------------------------------- #}
+<h2>Neues Wort</h2>
+<form action="/begriff/neu" method="post" class="neu-form">
+    <input type="text" name="wort" placeholder="Wort oder from:adresse@firma.de" required>
+
+    <select name="typ">
+        {% for t in erlaubte_typen %}
+        <option value="{{ t }}">{{ t }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="richtung">
+        {% for r in erlaubte_richtungen %}
+        <option value="{{ r }}">{{ r }}</option>
+        {% endfor %}
+    </select>
+
+    <select name="gruppe">
+        <option value="1">Gruppe 1</option>
+        <option value="2">Gruppe 2</option>
+        <option value="3">Gruppe 3</option>
+    </select>
+
+    <button type="submit" class="btn btn-gewaehlt">Hinzuf&uuml;gen</button>
+</form>
+
+{# --- Liste aller Woerter -------------------------------------------------- #}
+<h2>Alle W&ouml;rter</h2>
+
+{% if not begriffe %}
+
+    <p class="leer">Noch keine Suchw&ouml;rter. Erst <code>python seed_suchbegriffe.py</code> laufen lassen.</p>
+
+{% else %}
+
+    <table>
+        <tr>
+            <th>Wort</th>
+            <th>Typ</th>
+            <th>Richtung</th>
+            <th>Gruppe</th>
+            <th>Aktiv</th>
+            <th>&Auml;ndern</th>
+        </tr>
+
+        {% for b in begriffe %}
+        <tr class="{% if not b['aktiv'] %}inaktiv{% endif %}">
+            <td class="firma">{{ b["wort"] }}</td>
+            <td><span class="marke typ-{{ b['typ'] }}">{{ b["typ"] }}</span></td>
+            <td class="datum">{{ b["richtung"] }}</td>
+            <td class="datum">{{ b["gruppe"] }}</td>
+            <td>{% if b["aktiv"] %}ja{% else %}nein{% endif %}</td>
+            <td class="aktionen">
+                <form action="/begriff/umschalten" method="post">
+                    <input type="hidden" name="begriff_id" value="{{ b['id'] }}">
+                    <button type="submit" class="btn">
+                        {% if b["aktiv"] %}ausschalten{% else %}einschalten{% endif %}
+                    </button>
+                </form>
+
+                <form action="/begriff/loeschen" method="post">
+                    <input type="hidden" name="begriff_id" value="{{ b['id'] }}">
+                    <button type="submit" class="btn btn-loeschen">l&ouml;schen</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+{% endif %}
+
+</body>
+</html>
